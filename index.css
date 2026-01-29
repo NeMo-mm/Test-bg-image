@@ -1,0 +1,72 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+  }
+
+  /* The Grid Wrapper */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    gap: 15px; /* Space between boxes */
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Individual Box Styling */
+  .grid-item {
+    position: relative;
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden; /* Clips the image zoom */
+    color: white;
+    cursor: pointer;
+  }
+
+  /* The Image Background */
+  .grid-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease; /* Smooth zoom animation */
+  }
+
+  /* Zoom effect on hover */
+  .grid-item:hover img {
+    transform: scale(1.1);
+  }
+
+  /* Overlay and Text */
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Darkens image */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+  }
+
+  .overlay h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .overlay p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  /* Responsive: Switch to 1 column on mobile */
+  @media (max-width: 768px) {
+    .grid-container {
+      grid-template-columns: 1fr;
+    }
+  }
